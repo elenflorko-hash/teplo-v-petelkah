@@ -113,6 +113,13 @@
     }
   }
 
+  /* ---------- Кнопка «Оставить отзыв о покупке» ---------- */
+  document.querySelectorAll('[data-review-cta]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openWhatsApp('Здравствуйте, Ольга! Хочу оставить отзыв о вашей игрушке: ');
+    });
+  });
+
   /* ---------- Модальное окно заказа из карточки ---------- */
   var modal = document.getElementById('orderModal');
   var modalToy = document.getElementById('modalToy');

@@ -111,7 +111,7 @@ img { max-width: 100%; display: block; }
   width: 44px;
   height: 44px;
 }
-.brand-mark img { width: 40px; height: 40px; object-fit: cover; border-radius: 50%; }
+.brand-mark img { width: 40px; height: 40px; object-fit: contain; }
 .brand-mark .icon { width: 26px; height: 26px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
 .brand-text strong { font-family: var(--font-head); font-size: 1.12rem; color: var(--maroon); }
@@ -176,10 +176,10 @@ img { max-width: 100%; display: block; }
   color: var(--maroon);
 }
 .hero-yarn {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 20px rgba(109, 46, 70, 0.16));
 }
 .float-chip {
   position: absolute;
@@ -528,9 +528,105 @@ img { max-width: 100%; display: block; }
 .site-footer { padding: 42px 0 34px; background: var(--maroon); color: rgba(250, 246, 242, .85); }
 .footer-inner { display: grid; gap: 6px; text-align: center; }
 .footer-brand { display: inline-flex; align-items: center; justify-content: center; gap: .5em; margin: 0 0 6px; font-family: var(--font-head); font-size: 1.15rem; color: #fff; }
-.footer-brand img { width: 26px; height: 26px; object-fit: cover; border-radius: 50%; }
+.footer-brand img { width: 26px; height: 26px; object-fit: contain; }
 .site-footer p { margin: 0; font-size: .9rem; }
 .footer-copy { opacity: .65; font-size: .82rem; margin-top: 8px !important; }
+
+/* ---------- Отзывы и истории ---------- */
+.review-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+.review-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--mocha-soft);
+  border-radius: var(--radius);
+  padding: 26px 28px 24px;
+  box-shadow: var(--shadow);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.review-card:hover { box-shadow: var(--shadow-lift); }
+.review-featured { position: relative; grid-row: span 2; }
+.review-featured::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 120px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: var(--pink-soft);
+  border-radius: 4px;
+  opacity: .85;
+}
+.review-photos { display: flex; gap: 16px; margin: 6px 0 22px; }
+.review-shot {
+  margin: 0;
+  flex: 1;
+  background: #fff;
+  padding: 10px 10px 6px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(109, 46, 70, .12);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.shot-a { transform: rotate(-1.6deg); }
+.shot-b { transform: rotate(1.4deg); }
+.review-shot:hover { transform: rotate(0) scale(1.02); box-shadow: var(--shadow-lift); }
+.review-shot img { width: 100%; height: 230px; object-fit: cover; border-radius: 4px; cursor: zoom-in; }
+.review-shot figcaption { margin-top: 7px; font-style: italic; font-size: .8rem; color: var(--mocha); text-align: center; }
+.review-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.review-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  color: var(--maroon);
+  font: 700 1.2rem var(--font-head);
+}
+.review-who { display: flex; flex-direction: column; line-height: 1.25; margin-right: auto; }
+.review-who strong { color: var(--maroon); font-size: 1.05rem; }
+.review-who small { color: var(--mocha); font-size: .8rem; }
+.stars { display: inline-flex; align-items: center; gap: 3px; }
+.stars .icon { width: 18px; height: 18px; fill: var(--pink); stroke: var(--maroon); stroke-width: 1.2; }
+.stars b { margin-left: 7px; font-family: var(--font-head); color: var(--maroon); }
+.review-text {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 1.12rem;
+  line-height: 1.72;
+  color: var(--ink);
+}
+.review-empty {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 26px;
+  background: transparent;
+  border: 2px dashed var(--pink);
+  box-shadow: none;
+  color: var(--mocha);
+}
+.review-empty:hover { box-shadow: none; }
+.empty-frame {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--card);
+}
+.empty-frame .icon { width: 26px; height: 26px; color: var(--pink); }
+.review-empty p { margin: 0; max-width: 32ch; font-size: .95rem; }
+.review-empty b { display: block; margin-bottom: 4px; font-family: var(--font-head); font-weight: 600; color: var(--maroon); }
+.review-cta { margin: 34px 0 0; text-align: center; }
 
 /* ---------- Появление при прокрутке ---------- */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
@@ -542,6 +638,8 @@ img { max-width: 100%; display: block; }
   .hero-inner { grid-template-columns: 1fr; gap: 40px; }
   .hero-art { order: -1; min-height: 260px; }
   .about-inner { grid-template-columns: 1fr; gap: 36px; }
+  .review-grid { grid-template-columns: 1fr; }
+  .review-featured { grid-row: auto; }
   .about-copy .section-title-left { text-align: center; }
   .about-name { text-align: center; }
   .about-city { justify-content: center; width: 100%; }
@@ -582,6 +680,8 @@ img { max-width: 100%; display: block; }
   .filters::-webkit-scrollbar { display: none; }
   .filter-btn { flex: none; white-space: nowrap; }
   .hero-actions .btn { flex: 1 1 100%; }
+  .review-shot img { height: 170px; }
+  .review-card { padding: 22px 18px 20px; }
   .toy-foot { flex-direction: column; align-items: stretch; }
   .btn-want { width: 100%; }
   .form-actions .btn { flex: 1 1 100%; }
@@ -601,6 +701,7 @@ img { max-width: 100%; display: block; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .float-chip, .scroll-hint { animation: none; }
   .btn, .toy-card, .use-card, .cond-card, .contact-btn { transition: none; }
+  .review-card, .review-shot { transition: none; }
 }
 
 /* ---------- Лайтбокс фото игрушек ---------- */
