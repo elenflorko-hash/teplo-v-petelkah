@@ -176,10 +176,10 @@ img { max-width: 100%; display: block; }
   color: var(--maroon);
 }
 .hero-yarn {
-  width: 90%;
-  height: 90%;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 20px rgba(109, 46, 70, 0.16));
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
 }
 .float-chip {
   position: absolute;
@@ -545,7 +545,7 @@ img { max-width: 100%; display: block; }
   background: var(--paper);
   border: 1px solid var(--mocha-soft);
   border-radius: var(--radius);
-  padding: 26px 28px 24px;
+  padding: 18px 20px;
   box-shadow: var(--shadow);
   transition: box-shadow .25s ease, transform .25s ease;
 }
@@ -563,7 +563,7 @@ img { max-width: 100%; display: block; }
   border-radius: 4px;
   opacity: .85;
 }
-.review-photos { display: flex; gap: 16px; margin: 6px 0 22px; }
+.review-photos { display: flex; gap: 12px; margin: 4px 0 14px; }
 .review-shot {
   margin: 0;
   flex: 1;
@@ -576,15 +576,15 @@ img { max-width: 100%; display: block; }
 .shot-a { transform: rotate(-1.6deg); }
 .shot-b { transform: rotate(1.4deg); }
 .review-shot:hover { transform: rotate(0) scale(1.02); box-shadow: var(--shadow-lift); }
-.review-shot img { width: 100%; height: 230px; object-fit: cover; border-radius: 4px; cursor: zoom-in; }
+.review-shot img { width: 100%; height: 150px; object-fit: cover; border-radius: 4px; cursor: zoom-in; }
 .review-shot figcaption { margin-top: 7px; font-style: italic; font-size: .8rem; color: var(--mocha); text-align: center; }
-.review-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.review-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .review-avatar {
   flex: none;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: var(--pink-soft);
   color: var(--maroon);
@@ -599,15 +599,15 @@ img { max-width: 100%; display: block; }
 .review-text {
   margin: 0;
   font-family: var(--font-head);
-  font-size: 1.12rem;
-  line-height: 1.72;
+  font-size: 0.98rem;
+  line-height: 1.55;
   color: var(--ink);
 }
 .review-empty {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 30px 26px;
+  padding: 22px 20px;
   background: transparent;
   border: 2px dashed var(--pink);
   box-shadow: none;
@@ -626,7 +626,7 @@ img { max-width: 100%; display: block; }
 .empty-frame .icon { width: 26px; height: 26px; color: var(--pink); }
 .review-empty p { margin: 0; max-width: 32ch; font-size: .95rem; }
 .review-empty b { display: block; margin-bottom: 4px; font-family: var(--font-head); font-weight: 600; color: var(--maroon); }
-.review-cta { margin: 34px 0 0; text-align: center; }
+.review-cta { margin: 24px 0 0; text-align: center; }
 
 /* ---------- Появление при прокрутке ---------- */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
@@ -680,8 +680,8 @@ img { max-width: 100%; display: block; }
   .filters::-webkit-scrollbar { display: none; }
   .filter-btn { flex: none; white-space: nowrap; }
   .hero-actions .btn { flex: 1 1 100%; }
-  .review-shot img { height: 170px; }
-  .review-card { padding: 22px 18px 20px; }
+  .review-shot img { height: 120px; }
+  .review-card { padding: 16px 14px; }
   .toy-foot { flex-direction: column; align-items: stretch; }
   .btn-want { width: 100%; }
   .form-actions .btn { flex: 1 1 100%; }
