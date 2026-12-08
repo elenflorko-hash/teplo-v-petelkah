@@ -545,7 +545,7 @@ img { max-width: 100%; display: block; }
   background: var(--paper);
   border: 1px solid var(--mocha-soft);
   border-radius: var(--radius);
-  padding: 18px 20px;
+  padding: 16px 18px;
   box-shadow: var(--shadow);
   transition: box-shadow .25s ease, transform .25s ease;
 }
@@ -563,10 +563,10 @@ img { max-width: 100%; display: block; }
   border-radius: 4px;
   opacity: .85;
 }
-.review-photos { display: flex; gap: 12px; margin: 4px 0 14px; }
+.review-photos { display: flex; justify-content: center; gap: 14px; margin: 4px 0 12px; }
 .review-shot {
   margin: 0;
-  flex: 1;
+  flex: 0 1 auto;
   background: #fff;
   padding: 10px 10px 6px;
   border-radius: 8px;
@@ -576,7 +576,7 @@ img { max-width: 100%; display: block; }
 .shot-a { transform: rotate(-1.6deg); }
 .shot-b { transform: rotate(1.4deg); }
 .review-shot:hover { transform: rotate(0) scale(1.02); box-shadow: var(--shadow-lift); }
-.review-shot img { width: 100%; height: 150px; object-fit: cover; border-radius: 4px; cursor: zoom-in; }
+.review-shot img { height: 165px; width: auto; max-width: 100%; display: block; border-radius: 4px; cursor: zoom-in; }
 .review-shot figcaption { margin-top: 7px; font-style: italic; font-size: .8rem; color: var(--mocha); text-align: center; }
 .review-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .review-avatar {
@@ -599,8 +599,8 @@ img { max-width: 100%; display: block; }
 .review-text {
   margin: 0;
   font-family: var(--font-head);
-  font-size: 0.98rem;
-  line-height: 1.55;
+  font-size: 0.92rem;
+  line-height: 1.5;
   color: var(--ink);
 }
 .review-empty {
@@ -681,7 +681,6 @@ img { max-width: 100%; display: block; }
   .filter-btn { flex: none; white-space: nowrap; }
   .hero-actions .btn { flex: 1 1 100%; }
   .review-shot img { height: 120px; }
-  .review-card { padding: 16px 14px; }
   .toy-foot { flex-direction: column; align-items: stretch; }
   .btn-want { width: 100%; }
   .form-actions .btn { flex: 1 1 100%; }
