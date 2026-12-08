@@ -227,7 +227,7 @@
       var card = img.closest('.toy-card');
       var title = card && card.querySelector('.toy-title');
       var price = card && card.querySelector('.toy-price');
-      var text = title ? title.textContent.trim() : (img.alt || '').trim();
+      var text = title ? title.textContent.trim() : (img.getAttribute('data-cap') || (img.alt || '').trim());
       var priceText = price ? price.textContent.replace(/\s+/g, ' ').trim() : '';
       lightboxCap.textContent = priceText ? (text ? text + ' — ' + priceText : priceText) : text;
     }
