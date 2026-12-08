@@ -698,7 +698,7 @@ img { max-width: 100%; display: block; }
   display: grid;
   place-items: center;
   margin: 12px 0 0;
-  aspect-ratio: 596 / 605;
+  aspect-ratio: 4 / 3;
   border-radius: 12px;
   border: 2px solid var(--pink-soft);
   background: #f7efe7;
