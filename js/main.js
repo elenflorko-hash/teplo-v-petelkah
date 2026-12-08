@@ -52,10 +52,21 @@
 
   /* ---------- Появление блоков при прокрутке ---------- */
   var revealEls = document.querySelectorAll('.reveal');
+  var revealBatch = 0;
   if ('IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
+          if (entry.target.classList.contains('archive-card')) {
+            entry.target.style.transitionDelay = (revealBatch * 0.09) + 's';
+            revealBatch += 1;
+            entry.target.addEventListener('transitionend', function clearDelay(ev) {
+              if (ev.propertyName === 'opacity') {
+                entry.target.style.transitionDelay = '';
+                entry.target.removeEventListener('transitionend', clearDelay);
+              }
+            });
+          }
           entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }

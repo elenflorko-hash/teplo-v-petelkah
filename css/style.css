@@ -127,6 +127,22 @@ img { max-width: 100%; display: block; }
   transition: background .2s ease, color .2s ease;
 }
 .main-nav a:hover { background: var(--pink-soft); color: var(--maroon); }
+.header-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: .5em 1.1em;
+  border: 1px solid var(--mocha-soft);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--maroon);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .9rem;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.header-social:hover { background: var(--pink-soft); box-shadow: var(--shadow); }
+.header-social .icon { width: 20px; height: 20px; }
 .nav-toggle {
   display: none;
   padding: 8px;
@@ -633,6 +649,61 @@ img { max-width: 100%; display: block; }
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
+/* ---------- Архив мастерской (полароиды из Instagram) ---------- */
+.archive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.archive-card {
+  --tilt: 0deg;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 12px 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--mocha-soft);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.archive-card:nth-child(odd) { --tilt: -1.6deg; }
+.archive-card:nth-child(even) { --tilt: 1.4deg; }
+.reveal.archive-card.is-visible { transform: rotate(var(--tilt)); }
+.archive-card.is-visible:hover { transform: rotate(0deg) translateY(-3px); box-shadow: var(--shadow-lift); }
+.archive-card:nth-child(3) { --tilt: 1.1deg; }
+.archive-card:nth-child(4) { --tilt: -1.2deg; }
+.archive-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--card);
+  cursor: zoom-in;
+}
+.archive-card figcaption { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; }
+.archive-meta { font-size: .86rem; font-style: italic; color: var(--mocha); }
+.archive-likes { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; font-size: .86rem; color: var(--maroon); }
+.archive-likes .icon { width: 15px; height: 15px; fill: var(--pink); stroke: var(--maroon); stroke-width: 1.4; }
+.archive-more {
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 20px;
+  border-style: dashed;
+  background: transparent;
+  text-align: center;
+}
+.archive-more:hover { background: var(--paper); }
+.archive-more-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--pink-soft); color: var(--maroon); }
+.archive-more-icon .icon { width: 28px; height: 28px; }
+.archive-more strong { font-family: var(--font-head); font-size: 1.08rem; color: var(--maroon); }
+.archive-more small { color: var(--mocha); }
+.review-source { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--maroon); text-decoration: none; font-weight: 600; font-size: .82rem; white-space: nowrap; }
+.review-source .icon { width: 18px; height: 18px; }
+.review-source:hover { text-decoration: underline; }
+.footer-ig a { display: inline-flex; align-items: center; gap: 6px; color: #fff; text-decoration: none; font-weight: 600; }
+.footer-ig a:hover { text-decoration: underline; }
+
 /* ---------- Адаптивность ---------- */
 @media (max-width: 960px) {
   .hero { padding: 64px 0 96px; }
@@ -640,6 +711,7 @@ img { max-width: 100%; display: block; }
   .hero-art { order: -1; min-height: 260px; }
   .about-inner { grid-template-columns: 1fr; gap: 36px; }
   .review-grid { grid-template-columns: 1fr; }
+  .header-social { display: none; }
   .about-copy .section-title-left { text-align: center; }
   .about-name { text-align: center; }
   .about-city { justify-content: center; width: 100%; }
@@ -682,6 +754,8 @@ img { max-width: 100%; display: block; }
   .hero-actions .btn { flex: 1 1 100%; }
   .review-body { flex-direction: column; gap: 12px; }
   .review-thumb img { width: 150px; height: 150px; }
+  .review-head { flex-wrap: wrap; }
+  .archive-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .toy-foot { flex-direction: column; align-items: stretch; }
   .btn-want { width: 100%; }
   .form-actions .btn { flex: 1 1 100%; }
@@ -702,6 +776,8 @@ img { max-width: 100%; display: block; }
   .float-chip, .scroll-hint { animation: none; }
   .btn, .toy-card, .use-card, .cond-card, .contact-btn { transition: none; }
   .review-card, .review-thumb img { transition: none; }
+  .archive-card { transition: none; }
+  .reveal.archive-card.is-visible, .archive-card.is-visible:hover { transform: none; }
 }
 
 /* ---------- Лайтбокс фото игрушек ---------- */
