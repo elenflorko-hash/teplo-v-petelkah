@@ -553,7 +553,34 @@ img { max-width: 100%; display: block; }
   display: grid;
   grid-template-columns: 1.5fr 1fr;
   gap: 22px;
-  align-items: stretch;
+  align-items: start;
+}
+.review-scroller {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-height: 640px;
+  overflow-y: auto;
+  padding: 6px 10px 6px 4px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink) transparent;
+}
+.review-scroller::-webkit-scrollbar { width: 8px; }
+.review-scroller::-webkit-scrollbar-thumb { background: var(--mocha-soft); border-radius: 8px; }
+.review-scroller::-webkit-scrollbar-track { background: transparent; }
+.review-aside {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.review-aside .review-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .review-card {
   display: flex;
@@ -643,7 +670,7 @@ img { max-width: 100%; display: block; }
 .empty-frame .icon { width: 26px; height: 26px; color: var(--pink); }
 .review-empty p { margin: 0; max-width: 32ch; font-size: .95rem; }
 .review-empty b { display: block; margin-bottom: 4px; font-family: var(--font-head); font-weight: 600; color: var(--maroon); }
-.review-cta { margin: 18px 0 0; text-align: center; }
+.review-cta { margin: 0; text-align: center; }
 
 /* ---------- Появление при прокрутке ---------- */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
@@ -711,6 +738,8 @@ img { max-width: 100%; display: block; }
   .hero-art { order: -1; min-height: 260px; }
   .about-inner { grid-template-columns: 1fr; gap: 36px; }
   .review-grid { grid-template-columns: 1fr; }
+  .review-scroller { max-height: none; overflow: visible; }
+  .review-aside { position: static; }
   .header-social { display: none; }
   .about-copy .section-title-left { text-align: center; }
   .about-name { text-align: center; }
@@ -858,12 +887,12 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Заметка «по вашему эскизу» в каталоге ---------- */
 .sketch-note {
+  grid-column: 1 / -1;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: flex-start;
-  gap: 18px;
-  padding: 0 12px 20px;
+  gap: 24px;
+  padding: 18px 26px;
   border: 2px dashed var(--mocha-soft);
   border-radius: 20px;
   background: var(--paper);
@@ -871,13 +900,20 @@ img { max-width: 100%; display: block; }
 .sketch-icon {
   position: relative;
   flex: none;
-  align-self: stretch;
+  align-self: center;
   display: grid;
   place-items: center;
-  margin: 12px 0 0;
-  aspect-ratio: 4 / 3;
+  margin: 0;
+  width: 150px;
+  height: 150px;
+  aspect-ratio: 1;
 }
 .sketch-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.sketch-note p { margin: 0; max-width: 560px; color: var(--mocha); font-size: 1.02rem; line-height: 1.5; }
+.sketch-note p { flex: 1; margin: 0; max-width: 680px; color: var(--mocha); font-size: 1.02rem; line-height: 1.5; }
 .sketch-note p b { color: var(--maroon); }
+@media (max-width: 560px) {
+  .sketch-note { flex-wrap: wrap; justify-content: center; gap: 16px; padding: 16px 18px; }
+  .sketch-icon { width: 96px; height: 96px; }
+  .sketch-note p { flex: 1 1 100%; }
+}
 
