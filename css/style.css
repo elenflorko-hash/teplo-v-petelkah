@@ -172,7 +172,7 @@ img { max-width: 100%; display: block; }
   margin: 0 0 18px;
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+  font-size: clamp(2.1rem, 5.4vw, 3.5rem);
   line-height: 1.18;
   color: var(--maroon);
 }
