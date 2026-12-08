@@ -1,10 +1,11 @@
 import math
+import sys
 
 import cv2
 import numpy as np
 from PIL import Image, ImageFilter
 
-SRC = "images/клубок 4.png"
+SRC = sys.argv[1] if len(sys.argv) > 1 else "images/клубок 4.png"
 OUT = "images/hero-yarn.png"
 FRAME = (247, 239, 231)
 BUMP = (6, -4, -12)
