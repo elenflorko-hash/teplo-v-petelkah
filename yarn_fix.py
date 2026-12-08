@@ -1,13 +1,41 @@
 import math
+
+import numpy as np
 from PIL import Image, ImageFilter
 
-SRC = "images/hero-yarn.png"
+SRC = "images/клубок 4.png"
+OUT = "images/hero-yarn.png"
 FRAME = (247, 239, 231)
+BUMP = (6, -4, -12)
 CH = 606
 CW = round(CH * 4 / 3)
 FEATHER_SIDE = 36
 TOP_BAND = 56
 BOTTOM_BAND = 64
+
+
+def clean_background(photo):
+    a = np.asarray(photo, dtype=np.float64)
+    h, w = a.shape[:2]
+
+    big_blur = np.asarray(
+        photo.filter(ImageFilter.GaussianBlur(50)), dtype=np.float64
+    )
+    diff = np.abs(a - big_blur).max(axis=2)
+
+    sat = a.max(axis=2) - a.min(axis=2)
+    m_diff = np.clip((diff - 14) / 18, 0, 1)
+    m_sat = np.clip((sat - 12) / 18, 0, 1)
+    m = np.maximum(m_diff, m_sat)
+    mask = Image.frombytes("L", (w, h), (m * 255).astype(np.uint8))
+    mask = mask.filter(ImageFilter.GaussianBlur(6))
+    m = np.asarray(mask, dtype=np.float64)[..., None] / 255.0
+
+    bump = np.sin(math.pi * np.arange(h) / (h - 1))[:, None]
+    bump_rgb = np.asarray(BUMP, dtype=np.float64)
+    t = np.asarray(FRAME, dtype=np.float64)[None, None, :] + bump_rgb[None, None, :] * bump[:, None, :]
+    out = a * m + t * (1.0 - m)
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
 def smooth_edge_colors(photo, side):
@@ -40,7 +68,7 @@ def build_side_band(band_w, cols, left, x0, anchor, span):
 def main():
     img = Image.open(SRC).convert("RGB")
     sw = round(img.width * CH / img.height)
-    photo = img.resize((sw, CH), Image.LANCZOS)
+    photo = clean_background(img.resize((sw, CH), Image.LANCZOS))
     offx = (CW - sw) // 2
 
     bg = Image.new("RGB", (CW, CH), FRAME)
@@ -76,8 +104,8 @@ def main():
     dissolve = Image.frombytes("L", (CW, CH), bytes(v_alpha))
     canvas = Image.composite(Image.new("RGB", (CW, CH), FRAME), canvas, dissolve)
 
-    canvas.save(SRC, optimize=True)
-    print(f"saved {SRC}: {canvas.width}x{canvas.height}")
+    canvas.save(OUT, optimize=True)
+    print(f"saved {OUT}: {canvas.width}x{canvas.height}")
     for name, xy in {"TL": (0, 0), "TR": (CW - 1, 0), "BL": (0, CH - 1), "BR": (CW - 1, CH - 1)}.items():
         print(name, "#%02X%02X%02X" % canvas.getpixel(xy))
 
