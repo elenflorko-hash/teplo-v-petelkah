@@ -280,6 +280,7 @@ img { max-width: 100%; display: block; }
   overflow: hidden;
 }
 .toy-media.has-photo { border: 2px solid var(--pink-soft); background: #f7efe7; }
+.toy-media.multi { grid-template-columns: 1fr 1fr; gap: 2px; }
 .toy-photo { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
 .toy-photo.photo-pumpkin { object-position: 50% 58%; }
 .toy-card:hover .toy-photo { transform: scale(1.03); }
@@ -697,8 +698,12 @@ img { max-width: 100%; display: block; }
   place-items: center;
   margin: 12px 0 0;
   aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  border: 2px solid var(--pink-soft);
+  background: #f7efe7;
+  overflow: hidden;
 }
-.sketch-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
+.sketch-icon img { width: 100%; height: 100%; object-fit: cover; }
 .sketch-note p { margin: 0; max-width: 560px; color: var(--mocha); font-size: 1.02rem; line-height: 1.5; }
 .sketch-note p b { color: var(--maroon); }
 
