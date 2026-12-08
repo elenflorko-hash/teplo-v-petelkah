@@ -111,7 +111,7 @@ img { max-width: 100%; display: block; }
   width: 44px;
   height: 44px;
 }
-.brand-mark img { width: 40px; height: 40px; object-fit: contain; }
+.brand-mark img { width: 40px; height: 40px; object-fit: cover; border-radius: 50%; }
 .brand-mark .icon { width: 26px; height: 26px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
 .brand-text strong { font-family: var(--font-head); font-size: 1.12rem; color: var(--maroon); }
@@ -171,7 +171,7 @@ img { max-width: 100%; display: block; }
   aspect-ratio: 1;
   border-radius: 50%;
   background: #f5ece4;
-  border: 2px dashed var(--mocha);
+  border: 2px dashed rgba(109, 46, 70, .4);
   box-shadow: var(--shadow);
   color: var(--maroon);
 }
@@ -528,7 +528,7 @@ img { max-width: 100%; display: block; }
 .site-footer { padding: 42px 0 34px; background: var(--maroon); color: rgba(250, 246, 242, .85); }
 .footer-inner { display: grid; gap: 6px; text-align: center; }
 .footer-brand { display: inline-flex; align-items: center; justify-content: center; gap: .5em; margin: 0 0 6px; font-family: var(--font-head); font-size: 1.15rem; color: #fff; }
-.footer-brand img { width: 26px; height: 26px; object-fit: contain; }
+.footer-brand img { width: 26px; height: 26px; object-fit: cover; border-radius: 50%; }
 .site-footer p { margin: 0; font-size: .9rem; }
 .footer-copy { opacity: .65; font-size: .82rem; margin-top: 8px !important; }
 
@@ -567,8 +567,8 @@ img { max-width: 100%; display: block; }
 .review-thumbs { display: flex; gap: 10px; flex: none; }
 .review-thumb { margin: 0; }
 .review-thumb img {
-  width: 110px;
-  height: 110px;
+  width: 170px;
+  height: 170px;
   object-fit: cover;
   border-radius: 12px;
   display: block;
@@ -681,7 +681,7 @@ img { max-width: 100%; display: block; }
   .filter-btn { flex: none; white-space: nowrap; }
   .hero-actions .btn { flex: 1 1 100%; }
   .review-body { flex-direction: column; gap: 12px; }
-  .review-thumb img { width: 100px; height: 100px; }
+  .review-thumb img { width: 150px; height: 150px; }
   .toy-foot { flex-direction: column; align-items: stretch; }
   .btn-want { width: 100%; }
   .form-actions .btn { flex: 1 1 100%; }
