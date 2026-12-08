@@ -102,13 +102,16 @@ def main():
     photo = Image.fromarray(clean)
     offx = (CW - sw) // 2
 
-    bg_canvas = Image.new("RGB", (CW, CH), FRAME)
+    grad = np.clip(t, 0, 255).astype(np.uint8)
+    row = grad[:, 0, :]
+    grad_canvas = Image.fromarray(np.dstack([np.tile(row[:, c], (CW, 1)).T for c in range(3)]))
+    bg_canvas = grad_canvas.copy()
     ext = FEATHER_SIDE + 8
     bg_canvas.paste(build_side_band(offx + ext, smooth_edge_colors(photo, "left"),
-                                    True, 0, offx, 0), (0, 0))
+                                    True, 0, offx, 0, t[:, 0, :]), (0, 0))
     right_w = CW - offx - sw
     bg_canvas.paste(build_side_band(right_w + ext, smooth_edge_colors(photo, "right"),
-                                    False, offx + sw - ext, 0, right_w),
+                                    False, offx + sw - ext, 0, right_w, t[:, 0, :]),
                     (offx + sw - ext, 0))
     canvas = bg_canvas.copy()
     canvas.paste(photo, (offx, 0))
@@ -120,7 +123,7 @@ def main():
             av = round(255 * (0.5 + 0.5 * math.cos(math.pi * bt)))
             v_alpha[y * CW:(y + 1) * CW] = bytes([av] * CW)
     dissolve = Image.frombytes("L", (CW, CH), bytes(v_alpha))
-    canvas = Image.composite(Image.new("RGB", (CW, CH), FRAME), canvas, dissolve)
+    canvas = Image.composite(grad_canvas, canvas, dissolve)
 
     canvas.save(OUT, optimize=True)
     print(f"saved {OUT}: {canvas.width}x{canvas.height}")
@@ -138,10 +141,11 @@ def smooth_edge_colors(photo, side):
     return [strip.getpixel((0, y)) for y in range(photo.height)]
 
 
-def build_side_band(band_w, cols, left, x0, anchor, span):
+def build_side_band(band_w, cols, left, x0, anchor, span, frame):
     data = bytearray()
     for y in range(CH):
         c = cols[y]
+        f = frame[y]
         for i in range(band_w):
             x = x0 + i
             if left:
@@ -150,7 +154,7 @@ def build_side_band(band_w, cols, left, x0, anchor, span):
                 tt = min(1.0, (CW - x) / (span + 1))
             e = 0.5 + 0.5 * math.cos(math.pi * tt)
             data += bytes(
-                round(c[k] + (FRAME[k] - c[k]) * e) for k in range(3)
+                round(c[k] + (f[k] - c[k]) * e) for k in range(3)
             )
     return Image.frombytes("RGB", (band_w, CH), bytes(data))
 

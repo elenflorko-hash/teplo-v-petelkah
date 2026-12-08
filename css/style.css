@@ -550,7 +550,7 @@ img { max-width: 100%; display: block; }
   transition: box-shadow .25s ease, transform .25s ease;
 }
 .review-card:hover { box-shadow: var(--shadow-lift); }
-.review-featured { position: relative; grid-row: span 2; }
+.review-featured { position: relative; }
 .review-featured::before {
   content: "";
   position: absolute;
@@ -563,21 +563,22 @@ img { max-width: 100%; display: block; }
   border-radius: 4px;
   opacity: .85;
 }
-.review-photos { display: flex; justify-content: center; gap: 14px; margin: 4px 0 12px; }
-.review-shot {
-  margin: 0;
-  flex: 0 1 auto;
-  background: #fff;
-  padding: 10px 10px 6px;
-  border-radius: 8px;
-  box-shadow: 0 8px 20px rgba(109, 46, 70, .12);
+.review-body { display: flex; align-items: flex-start; gap: 16px; }
+.review-thumbs { display: flex; gap: 10px; flex: none; }
+.review-thumb { margin: 0; }
+.review-thumb img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  cursor: zoom-in;
+  background: var(--card);
   transition: transform .25s ease, box-shadow .25s ease;
 }
-.shot-a { transform: rotate(-1.6deg); }
-.shot-b { transform: rotate(1.4deg); }
-.review-shot:hover { transform: rotate(0) scale(1.02); box-shadow: var(--shadow-lift); }
-.review-shot img { height: 165px; width: auto; max-width: 100%; display: block; border-radius: 4px; cursor: zoom-in; }
-.review-shot figcaption { margin-top: 7px; font-style: italic; font-size: .8rem; color: var(--mocha); text-align: center; }
+.review-thumb img:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.review-thumb figcaption { margin-top: 5px; text-align: center; font-size: .75rem; font-style: italic; color: var(--mocha); }
+.review-content { flex: 1; min-width: 0; }
 .review-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .review-avatar {
   flex: none;
@@ -607,7 +608,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 22px 20px;
+  padding: 20px 18px;
   background: transparent;
   border: 2px dashed var(--pink);
   box-shadow: none;
@@ -617,16 +618,16 @@ img { max-width: 100%; display: block; }
 .empty-frame {
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
-  margin-bottom: 14px;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 10px;
   border-radius: 50%;
   background: var(--card);
 }
 .empty-frame .icon { width: 26px; height: 26px; color: var(--pink); }
 .review-empty p { margin: 0; max-width: 32ch; font-size: .95rem; }
 .review-empty b { display: block; margin-bottom: 4px; font-family: var(--font-head); font-weight: 600; color: var(--maroon); }
-.review-cta { margin: 24px 0 0; text-align: center; }
+.review-cta { margin: 18px 0 0; text-align: center; }
 
 /* ---------- Появление при прокрутке ---------- */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
@@ -639,7 +640,6 @@ img { max-width: 100%; display: block; }
   .hero-art { order: -1; min-height: 260px; }
   .about-inner { grid-template-columns: 1fr; gap: 36px; }
   .review-grid { grid-template-columns: 1fr; }
-  .review-featured { grid-row: auto; }
   .about-copy .section-title-left { text-align: center; }
   .about-name { text-align: center; }
   .about-city { justify-content: center; width: 100%; }
@@ -680,7 +680,8 @@ img { max-width: 100%; display: block; }
   .filters::-webkit-scrollbar { display: none; }
   .filter-btn { flex: none; white-space: nowrap; }
   .hero-actions .btn { flex: 1 1 100%; }
-  .review-shot img { height: 120px; }
+  .review-body { flex-direction: column; gap: 12px; }
+  .review-thumb img { width: 100px; height: 100px; }
   .toy-foot { flex-direction: column; align-items: stretch; }
   .btn-want { width: 100%; }
   .form-actions .btn { flex: 1 1 100%; }
@@ -700,7 +701,7 @@ img { max-width: 100%; display: block; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .float-chip, .scroll-hint { animation: none; }
   .btn, .toy-card, .use-card, .cond-card, .contact-btn { transition: none; }
-  .review-card, .review-shot { transition: none; }
+  .review-card, .review-thumb img { transition: none; }
 }
 
 /* ---------- Лайтбокс фото игрушек ---------- */
