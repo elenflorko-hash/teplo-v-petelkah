@@ -559,7 +559,7 @@ img { max-width: 100%; display: block; }
   display: flex;
   flex-direction: column;
   gap: 22px;
-  max-height: 640px;
+  max-height: 540px;
   overflow-y: auto;
   padding: 6px 10px 6px 4px;
   overscroll-behavior: contain;
@@ -577,7 +577,7 @@ img { max-width: 100%; display: block; }
   gap: 18px;
 }
 .review-aside .review-empty {
-  flex: 1;
+  max-height: 320px;
   display: flex;
   align-items: center;
   justify-content: center;
