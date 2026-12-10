@@ -6,7 +6,6 @@
   'use strict';
 
   var WHATSAPP_PHONE = '79270123646';   // +7 927 012-36-46
-  var TELEGRAM_USER = 'Bokiki_Olga';    // @Bokiki_Olga
 
   /* ---------- Год в подвале ---------- */
   var yearEl = document.getElementById('year');
@@ -94,36 +93,6 @@
     window.open('https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
   }
 
-  function openTelegram(message) {
-    function fallbackCopy() {
-      var ta = document.createElement('textarea');
-      ta.value = message;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) { /* без паники: открываем чат */ }
-      document.body.removeChild(ta);
-      toast('Сообщение скопировано — вставьте его в чат Telegram');
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(message).then(function () {
-        toast('Сообщение скопировано — вставьте его в чат Telegram');
-      }).catch(fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
-    window.open('https://t.me/' + TELEGRAM_USER, '_blank', 'noopener');
-  }
-
-  function sendToMessenger(messenger, message) {
-    if (messenger === 'telegram') {
-      openTelegram(message);
-    } else {
-      openWhatsApp(message);
-    }
-  }
-
   /* ---------- Кнопка «Оставить отзыв о покупке» ---------- */
   document.querySelectorAll('[data-review-cta]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -176,13 +145,11 @@
     });
     if (modalSend) {
       modalSend.addEventListener('click', function () {
-        var checked = modal.querySelector('input[name="modalMessenger"]:checked');
-        var messenger = checked ? checked.value : 'whatsapp';
         var message = modalMsg && modalMsg.value.trim()
           ? modalMsg.value.trim()
           : buildToyMessage(modalToy ? modalToy.textContent : 'игрушку');
         closeModal();
-        sendToMessenger(messenger, message);
+        openWhatsApp(message);
       });
     }
   }
@@ -214,15 +181,11 @@
       var message = 'Здравствуйте, Ольга! Меня зовут ' + name +
         '. Я хотела бы заказать игрушку: ' + toy +
         '. Ответить удобнее всего сюда: ' + reply + '.';
-      var button = e.submitter || e.originalEvent && e.originalEvent.submitter;
-      var messenger = button ? button.getAttribute('data-messenger') : 'whatsapp';
       if (formNote) {
         formNote.hidden = false;
-        formNote.textContent = messenger === 'telegram'
-          ? 'Готово! Сообщение скопировано — вставьте его в открывшемся чате Telegram.'
-          : 'Готово! Откроется WhatsApp с готовым сообщением — просто нажмите «отправить».';
+        formNote.textContent = 'Готово! Откроется WhatsApp с готовым сообщением — просто нажмите «отправить».';
       }
-      sendToMessenger(messenger || 'whatsapp', message);
+      openWhatsApp(message);
     });
     leadForm.querySelectorAll('input').forEach(function (input) {
       input.addEventListener('input', function () { input.classList.remove('is-error'); });
